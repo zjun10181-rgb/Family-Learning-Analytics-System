@@ -1,0 +1,59 @@
+{
+  "version": "2.0",
+  "envId": "{{ENV_ID}}",
+  "framework": {
+    "plugins": {
+      "website": {
+        "use": "@cloudbase/framework-plugin-website",
+        "inputs": {
+          "buildCommand": "npm install && npm run build",
+          "outputPath": "dist",
+          "cloudPath": "/"
+        }
+      },
+      "function": {
+        "use": "@cloudbase/framework-plugin-function",
+        "inputs": {
+          "functionRootPath": "functions",
+          "runtimes": {
+            "default": "Node16"
+          },
+          "serviceName": "default",
+          "servicePass": false,
+          "functions": [
+            {
+              "name": "login",
+              "timeout": 10,
+              "memorySize": 256
+            },
+            {
+              "name": "addRecord",
+              "timeout": 10,
+              "memorySize": 256
+            },
+            {
+              "name": "getRecords",
+              "timeout": 10,
+              "memorySize": 256
+            },
+            {
+              "name": "initDb",
+              "timeout": 60,
+              "memorySize": 512
+            }
+          ]
+        }
+      }
+    },
+    "actions": [
+      {
+        "name": "function deploy",
+        "plugin": "function"
+      },
+      {
+        "name": "website deploy",
+        "plugin": "website"
+      }
+    ]
+  }
+}
